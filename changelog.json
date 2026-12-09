@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "changed",
+					"summary": "License: production use depends on good standing under any commercial agreement with the Licensor, and the license gains a termination clause with a 30-day cure period"
+				}
+			],
+			"date": "2026-12-09",
+			"version": "0.3.0-beta.10"
+		},
+		{
+			"changes": [
+				{
 					"detail": "0.3.0-beta.8 restored a saved run on the mount of the FIRST component that asked for the controller. Vue mounts children before their parents, so when a layout asked first, a child's own mount logic (an overlay resuming a cross-page tour, or deciding whether to auto-play) ran before the restore, saw no run, and could restart the tour. Every component that asks now registers the restore for its own mount and the first to mount does it, before that component's own `onMounted` logic.",
 					"kind": "fixed",
 					"summary": "A tour in progress is restored before any component's own mount logic reads it",
