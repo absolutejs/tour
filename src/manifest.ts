@@ -1,5 +1,5 @@
 import { defineManifest, toolFactory } from "@absolutejs/manifest";
-import { Type } from "@sinclair/typebox";
+import { Type } from "typebox";
 import type { Tutorial } from "./types";
 
 const tool = toolFactory<never>();
