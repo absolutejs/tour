@@ -1,5 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { manifest } from "../src/manifest";
+import { Type } from "typebox";
 
 describe("Tour manifest", () => {
   test("is a contract-v2 package with a Vue client recipe", () => {
@@ -24,5 +25,20 @@ describe("Tour manifest", () => {
       "theme",
       "trigger",
     ]);
+  });
+});
+
+describe("Tour manifest schemas", () => {
+  test("builds settings with typebox 1.x", () => {
+    expect(Type.IsObject(manifest.settings)).toBe(true);
+  });
+
+  test("builds every tool input with typebox 1.x", () => {
+    for (const [name, tool] of Object.entries(manifest.tools ?? {})) {
+      expect({
+        name,
+        typebox: Type.IsObject(tool.input) || Type.IsUnion(tool.input),
+      }).toEqual({ name, typebox: true });
+    }
   });
 });
