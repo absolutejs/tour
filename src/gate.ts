@@ -4,6 +4,7 @@ import {
   useTourConditions,
   type TourConditionRegistry,
 } from "./conditions";
+import { browserStorage, persistQuietly } from "./storage";
 
 // The auto-play decision, centralized. Home-grown tours always break here
 // first: one "seen" flag can't express "stop nagging after two skips",
@@ -47,10 +48,8 @@ export const useTourGate = (options?: TourGateOptions) => {
   const storageKey = options?.storageKey ?? "absolute.tour";
   const conditions = options?.conditions ?? useTourConditions();
 
-  const local = () =>
-    typeof localStorage === "undefined" ? null : localStorage;
-  const session = () =>
-    typeof sessionStorage === "undefined" ? null : sessionStorage;
+  const local = () => browserStorage("local");
+  const session = () => browserStorage("session");
 
   const slugOf = (tutorial: Tutorial) =>
     tutorial.slug ?? tutorial.id ?? "default";
@@ -133,7 +132,9 @@ export const useTourGate = (options?: TourGateOptions) => {
     const state = stateFor(slug);
     write(slug, { ...state, lastAutoPlayAt: new Date().toISOString() });
     try {
-      session()?.setItem(`${storageKey}.gate.${slug}.session`, "1");
+      persistQuietly("gate session", () =>
+        session()?.setItem(`${storageKey}.gate.${slug}.session`, "1"),
+      );
     } catch (err) {
       console.warn("[tour] gate persist failed", err);
     }
@@ -152,8 +153,10 @@ export const useTourGate = (options?: TourGateOptions) => {
   };
 
   const reset = (slug: string) => {
-    local()?.removeItem(`${storageKey}.gate.${slug}`);
-    session()?.removeItem(`${storageKey}.gate.${slug}.session`);
+    persistQuietly("gate reset", () => {
+      local()?.removeItem(`${storageKey}.gate.${slug}`);
+      session()?.removeItem(`${storageKey}.gate.${slug}.session`);
+    });
   };
 
   return {

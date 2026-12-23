@@ -1,4 +1,5 @@
 import { getCurrentInstance, onMounted, ref, watch, type Ref } from "vue";
+import { browserStorage } from "./storage";
 
 // A tour walks ACROSS pages, and in an MPA each page is its own app mount — so
 // moving between steps is a full page reload that would otherwise wipe progress.
@@ -100,22 +101,14 @@ const createController = (storageKey: string, storage: Storage | null) => {
   return { controller, restore };
 };
 
-const browserStorage = () => {
-  try {
-    return typeof sessionStorage === "undefined" ? null : sessionStorage;
-  } catch {
-    // Storage blocked (privacy settings): the tour still runs, unpersisted.
-    return null;
-  }
-};
-
 export const useTourController = (
   storageKey = "absolute.tour",
 ): TourController => {
   if (typeof window === "undefined")
     return createController(storageKey, null).controller;
   const registered =
-    registry.get(storageKey) ?? createController(storageKey, browserStorage());
+    registry.get(storageKey) ??
+    createController(storageKey, browserStorage("session"));
   registry.set(storageKey, registered);
   // Idempotent: the first mount (or call outside a component) restores.
   if (getCurrentInstance()) onMounted(registered.restore);

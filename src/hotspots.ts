@@ -1,5 +1,6 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import type { TourMedia, TourPlacement } from "./types";
+import { browserStorage } from "./storage";
 
 // Always-on hotspots: pulsing beacons that live permanently on tricky UI
 // (independent of any linear tour) and open an explainer card on click.
@@ -50,8 +51,7 @@ const clamp = (value: number, min: number, max: number) =>
 export const useTourHotspots = (options: TourHotspotsOptions) => {
   const storageKey = options.storageKey ?? "absolute.tour";
   const bucket = `${storageKey}.hotspots.dismissed`;
-  const store = () =>
-    typeof localStorage === "undefined" ? null : localStorage;
+  const store = () => browserStorage("local");
 
   const loadDismissed = (): string[] => {
     const raw = store()?.getItem(bucket);

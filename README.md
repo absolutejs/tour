@@ -298,6 +298,15 @@ const spots = useTourHotspots({
 // render spots.beacons (beacon per target) and spots.card (open card) yourself
 ```
 
+## Storage and health
+
+The tour runs in the browser and records no server health. Progress, gate,
+checklist and hotspot state persist in `sessionStorage` and `localStorage`.
+When storage is unavailable or blocked (server rendering, site data blocked,
+some sandboxed iframes, a full quota), the tour still runs, unpersisted:
+reads fall back to the empty state and a refused write logs a
+`[tour] … persist failed` warning instead of throwing.
+
 ## License
 
 Business Source License 1.1 — see [LICENSE](./LICENSE). Converts to Apache 2.0
