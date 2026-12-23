@@ -1,4 +1,5 @@
 import { computed, ref } from "vue";
+import { browserStorage } from "./storage";
 
 // Onboarding checklist engine — the stickiest pattern in this category: a
 // persistent "getting started" panel with N tasks, a progress bar, and each
@@ -42,8 +43,7 @@ const PERCENT = 100;
 export const useTourChecklist = (options: TourChecklistOptions) => {
   const storageKey = options.storageKey ?? "absolute.tour";
   const bucket = `${storageKey}.checklist.${options.id}`;
-  const store = () =>
-    typeof localStorage === "undefined" ? null : localStorage;
+  const store = () => browserStorage("local");
 
   const load = (): ChecklistState => {
     const raw = store()?.getItem(bucket);
