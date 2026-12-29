@@ -5,6 +5,16 @@
 		{
 			"changes": [
 				{
+					"kind": "added",
+					"summary": "Ship offline tour diagnostics through the ./diagnostics export for Doctor 0.147.0 and later."
+				}
+			],
+			"date": "2026-12-29",
+			"version": "0.3.0-beta.13"
+		},
+		{
+			"changes": [
+				{
 					"kind": "fixed",
 					"summary": "Blocked storage (site data blocked, sandboxed iframes) no longer throws a SecurityError from the gate, checklist and hotspots; they run unpersisted, as the controller already did",
 					"symbols": [
